@@ -33,5 +33,9 @@ tasks {
     }
     jacocoTestReport {
         dependsOn(test)
+        reports {
+            // Sonar reads coverage from the XML report.
+            xml.required.set(true)
+        }
     }
 }
