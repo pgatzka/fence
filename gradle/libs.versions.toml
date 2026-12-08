@@ -1,0 +1,39 @@
+[plugins]
+io-freefair-lombok = { id = "io.freefair.lombok", version = "9.8.3" }
+org-springframework-boot = { id = "org.springframework.boot", version = "4.2.0" }
+io-spring-dependency-management = { id = "io.spring.dependency-management", version = "1.1.7" }
+
+[libraries]
+org-junit-platform-junit-platform-launcher = { group = "org.junit.platform", name = "junit-platform-launcher" }
+org-mockito-mockito-core = { group = "org.mockito", name = "mockito-core"}
+org-postgresql-postgresql = { group = "org.postgresql", name = "postgresql" }
+org-springframework-boot-spring-boot-docker-compose = { group = "org.springframework.boot", name = "spring-boot-docker-compose" }
+org-springframework-boot-spring-boot-starter-batch-jdbc = { group = "org.springframework.boot", name = "spring-boot-starter-batch-jdbc" }
+org-springframework-boot-spring-boot-starter-batch-jdbc-test = { group = "org.springframework.boot", name = "spring-boot-starter-batch-jdbc-test" }
+org-springframework-boot-spring-boot-starter-validation = { group = "org.springframework.boot", name = "spring-boot-starter-validation" }
+org-springframework-boot-spring-boot-starter-validation-test = { group = "org.springframework.boot", name = "spring-boot-starter-validation-test" }
+org-springframework-boot-spring-boot-testcontainers = { group = "org.springframework.boot", name = "spring-boot-testcontainers" }
+org-testcontainers-testcontainers-junit-jupiter = { group = "org.testcontainers", name = "testcontainers-junit-jupiter" }
+org-testcontainers-testcontainers-postgresql = { group = "org.testcontainers", name = "testcontainers-postgresql" }
+
+[bundles]
+kollontay-developmentOnly = [
+    "org-springframework-boot-spring-boot-docker-compose"
+]
+kollontay-implementation = [
+    "org-springframework-boot-spring-boot-starter-batch-jdbc",
+    "org-springframework-boot-spring-boot-starter-validation"
+]
+kollontay-runtimeOnly = [
+    "org-postgresql-postgresql"
+]
+kollontay-testImplementation = [
+    "org-springframework-boot-spring-boot-starter-batch-jdbc-test",
+    "org-springframework-boot-spring-boot-starter-validation-test",
+    "org-springframework-boot-spring-boot-testcontainers",
+    "org-testcontainers-testcontainers-junit-jupiter",
+    "org-testcontainers-testcontainers-postgresql"
+]
+kollontay-testRuntimeOnly = [
+    "org-junit-platform-junit-platform-launcher"
+]

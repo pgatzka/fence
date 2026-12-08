@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: kollontay
+  main:
+    banner-mode: off
+  docker:
+    compose:
+      enabled: false
+  batch:
+    jdbc:
+      initialize-schema: always
+logging:
+  pattern:
+    console: "%cyan(%d{dd.MM.yyyy HH:mm:ss}) %clr(%5p) --- [%boldMagenta(%15.15t)] %cyan(%-40.40logger{36}) : %replace(%replace(%p){'^(?!DEBUG$|TRACE$).+',''}){'DEBUG|TRACE','\u001B[90m'}%(%m)\u001B[0m%replace(%kvp){'(?s).+',' ['}%clr(%kvp){magenta,italic}%replace(%kvp){'(?s).+',']'}%n%wEx"
+  level:
+    root: warn
+    io.github.pgatzka.fence: info
