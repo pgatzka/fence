@@ -9,6 +9,7 @@ import java.nio.file.Path;
 
 import static io.github.pgatzka.fence.util.AssertionUtil.assertDirectory;
 import static io.github.pgatzka.fence.util.AssertionUtil.assertExists;
+import static io.github.pgatzka.fence.util.AssertionUtil.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -17,6 +18,18 @@ public class AssertionUtilTest {
 
     @TempDir
     Path tempDir;
+
+    @Test
+    void assertNotNullAcceptsValue() {
+        assertDoesNotThrow(() -> assertNotNull(tempDir, "tempDir"));
+    }
+
+    @Test
+    void assertNotNullThrowsForNull() {
+        IllegalStateException exception = assertThrows(IllegalStateException.class, () -> assertNotNull(null, "tempDir"));
+
+        assertEquals("Value is null: tempDir", exception.getMessage());
+    }
 
     @Test
     void assertExistsAcceptsExistingDirectory() {

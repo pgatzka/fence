@@ -6,9 +6,9 @@ import lombok.RequiredArgsConstructor;
 @Getter
 @RequiredArgsConstructor
 public enum GameMode {
-    PVP("regular", "pvp"),
-    PVE("pve", "pve"),
-    SEASONAL("pvp-season", "seasonal");
+    // SEASONAL("pvp-season", "seasonal"),
+    // PVE("pve", "pve"),
+    PVP("regular", "pvp");
 
     private final String id;
 

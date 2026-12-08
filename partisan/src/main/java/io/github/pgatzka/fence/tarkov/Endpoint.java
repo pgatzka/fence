@@ -6,13 +6,13 @@ import lombok.RequiredArgsConstructor;
 @Getter
 @RequiredArgsConstructor
 public enum Endpoint {
-    BARTERS("barters", "/{{gameMode}}/barters"),
-    CRAFTS("crafts", "/{{gameMode}}/crafts"),
-    HIDEOUT("hideout", "/{{gameMode}}/hideout", "/{{gameMode}}/hideout/{{language}}"),
-    ITEMS("items", "/{{gameMode}}/items", "/{{gameMode}}/items/{{language}}"),
-    MAPS("maps", "/{{gameMode}}/maps", "/{{gameMode}}/maps/{{language}}"),
-    TASKS("tasks", "/{{gameMode}}/tasks", "/{{gameMode}}/tasks/{{language}}"),
-    TRADERS("traders", "/{{gameMode}}/traders", "/{{gameMode}}/traders/{{language}}");
+    BARTERS("barters", "/{gameMode}/barters"),
+    CRAFTS("crafts", "/{gameMode}/crafts"),
+    HIDEOUT("hideout", "/{gameMode}/hideout", "/{gameMode}/hideout_{language}"),
+    ITEMS("items", "/{gameMode}/items", "/{gameMode}/items_{language}"),
+    MAPS("maps", "/{gameMode}/maps", "/{gameMode}/maps_{language}"),
+    TASKS("tasks", "/{gameMode}/tasks", "/{gameMode}/tasks_{language}"),
+    TRADERS("traders", "/{gameMode}/traders", "/{gameMode}/traders_{language}");
 
     private final String id;
 
